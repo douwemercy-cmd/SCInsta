@@ -126,6 +126,8 @@ jobs:
 
                 sed -i 's|modules/flexing|modules/FLEXing|g' Makefile
                 sed -i 's/libflex.dylib/libFLEX.dylib/g' build.sh
+                sed -i 's|iphone:latest:15.0|iphone:latest:16.2|g; s/arm64 arm64e/arm64/g' modules/FLEXing/Makefile modules/FLEXing/libflex/Makefile
+                sed -i 's/iphone:clang:16.2$/iphone:clang:16.2:16.2/' Makefile
                 ./build.sh sideload
                 ls -la packages
                 
